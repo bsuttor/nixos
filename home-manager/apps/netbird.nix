@@ -3,14 +3,21 @@ let
   unstable = import inputs.nixpkgs-unstable {
     system = pkgs.system;
   };
+  # GTK4/WebKit app: needs the host's Mesa/EGL stack, like ghostty.
+  netbird-ui = config.lib.nixGL.wrap unstable.netbird-ui;
 in
 {
   home.packages = [
     # 25.05 ships netbird 0.43, too old for current management servers.
     unstable.netbird
-    # GTK4/WebKit app: needs the host's Mesa/EGL stack, like ghostty.
-    (config.lib.nixGL.wrap unstable.netbird-ui)
+    netbird-ui
   ];
+
+  # The UI is tray-only: start it at login so the icon is always there.
+  xdg.autostart = {
+    enable = true;
+    entries = [ "${netbird-ui}/share/applications/netbird.desktop" ];
+  };
 
   # The daemon must run as root, which home-manager can't manage on Ubuntu.
   # This unit is copied once into /etc/systemd/system (see readme):
