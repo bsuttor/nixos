@@ -33,6 +33,13 @@ in
       '';
   };
 
+  # Prefixing PS1 puts kubie's text before Ghostty's prompt mark (OSC 133;A),
+  # so Ghostty adds a second mark and splits the prompt over several lines.
+  home.file.".kube/kubie.yaml".text = ''
+    prompt:
+      zsh_use_rps1: true
+  '';
+
   home.file.".local/bin/takescreenshotfull" = {
     executable = true;
     text = ''
@@ -87,6 +94,7 @@ in
     ./apps/vscode.nix
     ./apps/zsh.nix
     ./apps/nvpn.nix
+    ./apps/netbird.nix
   ];
 
   home.packages = with pkgs; [
