@@ -27,6 +27,10 @@
       plugins = [ "git" "sudo" "docker" "docker-compose" "kubectl" "fzf" "colorize" "emoji" "helm" "opentofu"];
       theme = "robbyrussell";
     };
+    # robbyrussell shows only the current dir (%c); show the full path from ~ (%~)
+    initContent = ''
+      PROMPT="''${PROMPT//\%c/%~}"
+    '';
   };
   programs.bash.enable = true;
   programs.bash.initExtra = ''
