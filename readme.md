@@ -82,6 +82,15 @@ cd ~ && wget -O - "https://www.dropbox.com/download?plat=lnx.x86_64" | tar xzf -
 - synchro firefox/chrome with my user
 - synchro vscode
 - install vpn ("import from file" works with wireguard on 24.04)
+- install netbird daemon: home-manager installs netbird and netbird-ui
+(apps/netbird.nix), but the daemon must run as root, so copy its unit once.
+Copy it again only when the unit itself changes.
+```
+sudo install -m 644 ~/.config/netbird/netbird.service /etc/systemd/system/netbird.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now netbird
+netbird up
+```
 - install docker engine: https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
 docker daemon can't connect when installing it via home-manager.
 ```
