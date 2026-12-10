@@ -249,12 +249,17 @@ in
     enableZshIntegration = true;
     settings = {
       theme = "Catppuccin Mocha";
+      # New tabs start in ~; splits keep the current directory.
+      tab-inherit-working-directory = false;
+      working-directory = "home";
       keybind = [
         "super+ctrl+h=goto_split:left"
         "super+ctrl+l=goto_split:right"
         "super+ctrl+k=goto_split:up"
         "super+ctrl+j=goto_split:down"
         "super+ctrl+w=close_surface"
+        # Ghostty's Linux default (fullscreen) hides ctrl+enter from Claude Code's "send now"
+        "ctrl+enter=unbind"
       ];
     };
   };
