@@ -56,7 +56,9 @@ cd ~/nix && sops secrets/secrets.yaml
 ## Update
 
 ```bash
-cd ~/nix && nix flake update
+cd ~/nix && just          # nix flake update, then home-manager switch
+cd ~/nix && just update   # only update flake.lock
+cd ~/nix && just switch   # only switch home-manager
 ```
 
 
