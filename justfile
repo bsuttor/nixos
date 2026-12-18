@@ -1,5 +1,9 @@
+# List available recipes
+default:
+    @just --list --unsorted --justfile {{justfile()}}
+
 # Update flake inputs, then switch home-manager
-default: update switch
+upgrade: update switch
 
 # Update flake inputs (flake.lock)
 update:
