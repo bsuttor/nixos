@@ -57,7 +57,7 @@ cd ~/nix && sops secrets/secrets.yaml
 
 ```bash
 cd ~/nix && just           # list available recipes
-cd ~/nix && just upgrade   # nix flake update, then home-manager switch
+cd ~/nix && just upgrade   # update, switch, then commit and push flake.lock
 cd ~/nix && just update    # only update flake.lock
 cd ~/nix && just switch    # only switch home-manager
 ```
